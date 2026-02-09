@@ -71,6 +71,7 @@ Common BLP archives include:
 ### Technical Reference
 - [[BLP Format Specification]] - In-depth documentation of the BLP file format
 - [[DDS Textures Guide]] - Working with DDS texture formats in Civilization VII
+- [[Technical Specs]] - Binary structures, type system, CIVBIG format, and loading architecture
 
 ### Support
 - [[Troubleshooting]] - Common issues and solutions

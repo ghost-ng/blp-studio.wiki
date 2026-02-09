@@ -46,13 +46,38 @@ Simply drag a `.blp` file from Windows Explorer and drop it into the BLP Studio 
 Click **File** in the menu bar to see recently opened files. Click any file to reopen it quickly.
 
 ### Where to Find BLP Files
-Civilization VII's BLP files are located in the game installation directory:
 
+Civilization VII stores BLP files across several directories depending on the content source. All BLP directories follow the same `Platforms\Windows\BLPs\` structure with an adjacent `SHARED_DATA` folder for external asset data.
+
+#### Base Game
 ```
-Steam\steamapps\common\Sid Meier's Civilization VII\base-standard\Platforms\Windows\BLPs\
+<GameRoot>\Base\Platforms\Windows\BLPs\
+<GameRoot>\Base\Platforms\Windows\BLPs\SHARED_DATA\
+```
+Contains the core game assets: materials, standard assets, scripts, UI, and VFX packages.
+
+#### DLC Content
+Each DLC has its own BLP directory:
+```
+<GameRoot>\DLC\<dlc-name>\Platforms\Windows\BLPs\
+<GameRoot>\DLC\<dlc-name>\Platforms\Windows\BLPs\SHARED_DATA\
 ```
 
-This directory contains all the game's asset packages organized by type and quality level.
+Examples of DLC directories:
+```
+<GameRoot>\DLC\boot-shell\Platforms\Windows\BLPs\
+<GameRoot>\DLC\friedrich-xerxes-alt-shell\Platforms\Windows\BLPs\
+<GameRoot>\DLC\ada-lovelace-shell\Platforms\Windows\BLPs\
+<GameRoot>\DLC\ashoka-himiko-alt-shell\Platforms\Windows\BLPs\
+```
+
+#### Default Game Root
+The default Steam installation path (`<GameRoot>`) is:
+```
+C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization VII
+```
+
+> **Tip:** When you open a BLP file from any of these locations, BLP Studio automatically detects the game root and resolves SHARED_DATA paths for asset previewing.
 
 ## BLP File Families
 
