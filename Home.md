@@ -51,9 +51,16 @@ BLP Studio supports three export workflows to fit different modding scenarios:
 6. **Export Assets**: Right-click to export individual files or use `File > Export All`
 
 ### Finding BLP Files
-Civilization VII BLP files are typically located in:
+Civilization VII BLP files are located in the game's installation directory under `Platforms\Windows\BLPs\`:
+
 ```
-C:\Users\<YourName>\AppData\Local\Firaxis Games\Sid Meier's Civilization VII\
+<GameRoot>\Base\Platforms\Windows\BLPs\              (core game assets)
+<GameRoot>\DLC\<dlc-name>\Platforms\Windows\BLPs\    (DLC assets)
+```
+
+The default Steam `<GameRoot>` is:
+```
+C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization VII
 ```
 
 Common BLP archives include:
@@ -61,6 +68,8 @@ Common BLP archives include:
 - `VFX.blp` / `VFX_High.blp` - Visual effects
 - `StandardAsset.blp` / `StandardAsset_Low.blp` - Core game assets
 - `Material.blp` - Material definitions and textures
+
+See [[Getting Started]] for the full directory breakdown including DLC paths.
 
 ## Documentation
 
