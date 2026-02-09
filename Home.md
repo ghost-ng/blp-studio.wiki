@@ -74,6 +74,7 @@ Common BLP archives include:
 
 ### Support
 - [[Troubleshooting]] - Common issues and solutions
+- [[Resources]] - External tools, documentation, and community links
 
 ## Contributing
 
