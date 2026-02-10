@@ -12,6 +12,8 @@ BLP Studio provides three export methods for getting modified assets into the ga
 
 All three methods produce CIVBIG files containing your modified textures. The difference is in how and where those files are delivered.
 
+> **Note:** Asset replacement and all save/export operations require **Enable experimental features** to be turned on in Settings.
+
 ---
 
 ## Method 1: Install to Game (Quick Testing)
@@ -235,9 +237,8 @@ BLP Studio supports batch workflows for modifying multiple assets before saving.
    - No changes are written until you click Save
 
 2. **Track your changes**
-   - The toolbar shows "N assets modified" indicator
-   - Modified assets show a visual indicator in the asset tree
-   - Hover over indicators to see replacement details
+   - The toolbar shows the number of modified assets
+   - Modified assets show a visual indicator (asterisk and amber text) in the asset tree
 
 3. **Revert individual changes**
    - Click "Revert" on any replaced asset to undo the replacement
@@ -264,13 +265,15 @@ Civilization VII organizes assets into BLP files by category. Understanding the 
 
 ### File Naming Conventions
 
-- **Material_*.blp** - Contains textures (diffuse, normal, roughness maps)
-  - Example: `Material_Armory.blp` contains all armory-related textures
-  - Example: `Material_Warrior.blp` contains warrior unit textures
+BLP files use numbered suffixes within each family:
 
-- **UI_*.blp** - User interface elements
-- **VFX_*.blp** - Visual effects and particles
-- **StandardAsset_*.blp** - Shared game assets
+- **Material.blp**, **Material.2.blp** ... **Material.16.blp** - Textures (diffuse, normal, roughness maps). Assets are distributed across the numbered files.
+- **StandardAsset.blp** ... **StandardAsset.8.blp** - Meshes, animations, GPU buffers, sounds
+- **UI.blp** - User interface textures
+- **VFX.blp** / **VFX_High.blp** / **VFX_Low.blp** - Visual effects
+- **Script.blp** - Game scripts and audio
+
+Quality variants use suffixes: `Material_Low.blp`, `StandardAsset_High.blp`, `StandardAsset_Low.blp`
 
 ### Finding Specific Textures
 

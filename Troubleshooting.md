@@ -27,22 +27,24 @@ Common issues and solutions for BLP Studio.
 
 ## "Game not detected" / Install to Game is disabled
 
-**Problem:** The "Install to Game" button is disabled or the app cannot find your Civilization VII installation.
+**Problem:** The "Install to Game" option is not available or the app cannot find your Civilization VII installation.
 
-**Cause:** BLP Studio searches standard Steam installation paths, but your game may be installed in a non-standard location.
+**Cause:** Install to Game requires both game detection and experimental features to be enabled.
 
 **Solutions:**
 
-1. **Check the status bar:** Look at the bottom of the window. It should display the detected SHARED_DATA paths. If nothing is shown, the game was not detected.
+1. **Enable experimental features:** Go to Settings and turn on "Enable experimental features" - this is required for all save operations.
 
-2. **Open a game BLP file:** Navigate to your Civ VII installation directory and open any BLP file from there. The app will auto-detect the game root from the file path.
+2. **Check the status bar:** Look at the bottom of the window. It should display the detected SHARED_DATA paths. If nothing is shown, the game was not detected.
 
-3. **SHARED_DATA location:** The app searches for SHARED_DATA directories at:
+3. **Open a game BLP file:** Navigate to your Civ VII installation directory and open any BLP file from there. The app will auto-detect the game root from the file path.
+
+4. **SHARED_DATA location:** The app searches for SHARED_DATA directories at:
    ```
-   <game_root>/base-standard/Platforms/Windows/BLPs/SHARED_DATA/
+   <game_root>/Base/Platforms/Windows/BLPs/SHARED_DATA/
    ```
 
-4. **Verify installation:** Ensure Civilization VII is actually installed and the directory structure is intact.
+5. **Verify installation:** Ensure Civilization VII is actually installed and the directory structure is intact.
 
 ---
 
@@ -175,15 +177,15 @@ If you encounter an issue not covered here, please report it:
 
 4. **Check for duplicates:** Before creating a new issue, search existing issues to see if your problem has already been reported.
 
-**GitHub repository:** Include the link to your project's GitHub issues page here.
+**GitHub Issues:** [github.com/ghost-ng/blp-studio/issues](https://github.com/ghost-ng/blp-studio/issues)
 
 ---
 
 ## Additional Resources
 
-- [Getting Started Guide](Getting-Started.md)
-- [Format Specification](../docs/BLP_FORMAT_SPEC.md)
-- [API Documentation](API-Documentation.md)
+- [[Getting Started]] - Installation and first steps
+- [[BLP Format Specification]] - Technical format reference
+- [[Resources]] - External tools and documentation
 
 ---
 

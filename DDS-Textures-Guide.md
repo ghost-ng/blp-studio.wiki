@@ -137,21 +137,22 @@ Block compression (BCn) formats compress textures in 4x4 pixel blocks. Each bloc
 
 ## Using the DDS Viewer
 
-Access the DDS Viewer via **DDS Viewer > Open DDS** (Ctrl+D) or drag-and-drop a .dds file onto the window.
+Access the DDS Viewer via **DDS Viewer > Open DDS** (Ctrl+D) or drag-and-drop a `.dds` file onto the window.
 
 ### Viewer Features
 
 **Mipmap Navigation**
-- Use the mip level slider to browse through mipmap chain
-- Current mip dimensions shown in status bar
-- Zoom in/out with mouse wheel or zoom slider
+- Use the mip level dropdown to browse through the mipmap chain
+- Current mip dimensions are displayed in the viewer
+- Zoom in/out with mouse wheel or the +/- buttons (Fit and 1:1 presets available)
 
 **Channel Isolation**
-- **R button**: Show red channel only (grayscale)
-- **G button**: Show green channel only
-- **B button**: Show blue channel only
-- **A button**: Show alpha channel only
-- **RGB button**: Show all color channels
+- **R**: Show red channel only (grayscale)
+- **G**: Show green channel only
+- **B**: Show blue channel only
+- **A**: Show alpha channel only
+- **RGB**: Show color channels without alpha
+- **All**: Show all channels including alpha
 - Useful for inspecting normal maps, masks, and packed textures
 
 **Background Options**
@@ -159,25 +160,22 @@ Access the DDS Viewer via **DDS Viewer > Open DDS** (Ctrl+D) or drag-and-drop a 
 - **Black**: Better for viewing bright textures
 - **White**: Better for viewing dark textures
 
-**Export Options**
-- **Export to PNG**: Lossless export of current mip level
-- **Export to JPG**: Lossy export (no alpha channel)
-- **Batch Convert**: Convert entire folders of DDS to PNG/JPG
-
-**Comparison Mode**
-- Load two DDS files side-by-side
-- Synchronized zoom and pan
-- Perfect for comparing original vs. modified textures
+**Additional Features**
+- **Export PNG**: Lossless export of the current view
+- **Export JPG**: Lossy export with configurable quality
+- **Batch DDS Export**: Convert entire folders of DDS files to PNG or JPG
+- **Compare Mode**: Side-by-side comparison of two textures
+- **Grid Overlay**: Toggle a pixel grid for precise inspection
+- **Info Overlay**: Display hex/DXGI format details on the image
 
 ## Using DDS Viewer from BLP Browser
 
 The BLP Browser provides quick access to texture viewing without manual extraction:
 
 **Context Menu Options** (right-click any texture in the asset tree):
-- **Open in DDS Viewer**: Opens the texture in the full DDS viewer with all mip levels
-- **Export as PNG**: Quick export of mip 0 to PNG format
-- **Export as JPG**: Quick export of mip 0 to JPG format
-- **Copy Preview**: Copy the preview thumbnail to clipboard
+- **Open in DDS Viewer**: Opens the texture in a separate DDS viewer window with all features
+- **Export as PNG**: Quick export to PNG format
+- **Export as JPG**: Quick export to JPG format
 
 **Workflow Tips**
 1. Browse textures in the BLP asset tree
@@ -191,10 +189,9 @@ Follow this workflow to replace textures in BLP files:
 
 ### Step 1: Extract Original Texture
 
-1. In BLP Browser, locate the texture in the asset tree
-2. Right-click and choose **Export as DDS**
-3. Save to your working directory
-4. Note the DXGI format, dimensions, and mip count
+1. In BLP Studio, locate the texture in the asset tree
+2. Click **Extract All** in the toolbar to export all assets as DDS files, or right-click and export as PNG/JPG for a visual reference
+3. Note the DXGI format, dimensions, and mip count from the Properties panel
 
 ### Step 2: Edit the Texture
 
@@ -232,20 +229,19 @@ Critical requirements:
 
 ### Step 4: Replace in BLP Studio
 
-1. In BLP Browser, select the texture you want to replace
-2. Click **Replace** button or right-click and choose **Replace Texture**
-3. Browse to your edited DDS file
-4. BLP Studio automatically:
-   - Validates format compatibility
-   - Strips the DDS header
-   - Wraps raw pixel data in CIVBIG container
-   - Handles Oodle Kraken compression if needed
+1. Enable **experimental features** in Settings if you haven't already
+2. Select the texture you want to replace in the asset tree
+3. Click the **Replace** button and browse to your edited DDS file
+4. BLP Studio automatically validates dimensions and warns about mismatches
+5. The asset tree shows a visual indicator on modified assets
 
 ### Step 5: Save and Test
 
-1. Save the modified BLP file
-2. Replace the original in the game directory (make backups first)
-3. Launch Civilization VII and verify the texture in-game
+1. Use the **Save** dropdown in the toolbar to choose your export method:
+   - **Install to Game** for quick testing (creates automatic backups)
+   - **Export as Mod** for distributable packages
+   - **Export CIVBIG Files** for manual placement
+2. Launch Civilization VII and verify the texture in-game
 
 ## Tips and Best Practices
 

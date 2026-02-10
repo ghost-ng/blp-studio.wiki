@@ -7,7 +7,7 @@ Welcome to BLP Studio, a specialized tool for browsing and extracting assets fro
 ### Download
 BLP Studio is distributed as a portable executable. No installation is required.
 
-1. Download `BLPStudio.exe` from the [Releases](https://github.com/yourusername/blp-studio/releases) page
+1. Download `BLPStudio.exe` from the [Releases](https://github.com/ghost-ng/blp-studio/releases) page
 2. Save it to any folder on your computer
 3. Double-click to launch
 
@@ -120,9 +120,10 @@ Civilization VII organizes assets into multiple BLP packages based on content ty
 BLP Studio's interface is divided into several key areas:
 
 ### Toolbar (Top)
-- **Open**: Open a new BLP file
+- **Open BLP**: Open a BLP file for browsing
 - **Extract All**: Extract all assets from the current BLP file
-- **Save** (dropdown): Save current asset or save all assets
+- **Save** (dropdown): Appears when replacements are queued (requires experimental features). Options: Install to Game, Export as Mod, Export CIVBIG Files
+- **Restore Backups (N)**: Appears when `.blpstudio.bak` files exist from previous Install to Game operations
 - **Theme Toggle**: Switch between dark and light themes
 - **Settings**: Open the settings dialog
 
@@ -174,11 +175,10 @@ Use the **Search Box** above the asset tree:
 4. Clear the search box to show all assets again
 
 ### Context Menu (Right-Click)
-Right-click on texture assets to access additional options:
+Right-click on texture assets in the tree to access additional options:
 - **Open in DDS Viewer**: Open the texture in the built-in DDS viewer for detailed inspection
 - **Export as PNG**: Export the texture as a PNG file
 - **Export as JPG**: Export the texture as a JPEG file
-- **Copy Path**: Copy the asset's internal path to the clipboard
 
 ## Extracting Assets
 
@@ -202,34 +202,26 @@ The export format and quality can be configured in the Settings dialog:
 
 Access the Settings dialog via **View > Settings** or press `Ctrl+,`.
 
-### Theme
-Choose between **Dark** and **Light** themes to match your preference.
+### Appearance
+- **Theme**: Choose between **Dark** and **Light** modes
 
-### Export Format
-Set the default export format for textures:
-- **PNG**: Recommended for textures with transparency or when quality is critical
-- **JPG**: Recommended for diffuse textures when file size matters
+### Export
+- **Default image format**: PNG or JPG for texture exports
+- **JPEG quality**: Slider (10-100%) controlling lossy compression quality
 
-### JPG Quality Slider
-When JPG is selected, adjust the quality slider (1-100):
-- Higher values = better quality, larger file size
-- Lower values = more compression, smaller file size
-- Recommended: 85-95 for a good balance
+### DDS Viewer
+- **Default background**: Checkerboard, Black, or White backdrop for texture previews
 
-### DDS Viewer Background
-Choose the background color for the DDS viewer:
-- **Checkerboard**: Makes transparent areas visible (recommended)
-- **Black**: Useful for bright textures
-- **White**: Useful for dark textures
+### Saving
+- **Oodle compression**: Controls compression when writing CIVBIG files
+  - **Auto** (recommended): Match the original file's compression state
+  - **Always**: Force Oodle Kraken compression on all output
+  - **Never**: Write uncompressed data (faster, larger files)
 
-### Oodle Compression Mode
-Control when Oodle compression is used for exported textures:
-- **Auto**: Match the compression used in the original BLP file (recommended)
-- **Always**: Always use Oodle compression when exporting
-- **Never**: Never use Oodle compression (faster, larger files)
+### Advanced
+- **Enable experimental features**: Unlocks asset replacement and all save/export operations (Install to Game, Export as Mod, Export CIVBIG Files). When disabled, only browsing and extraction are available.
 
-### Saving Settings
-Click **Save** to apply changes. Settings are saved automatically and persist between sessions.
+Settings persist between sessions automatically.
 
 ## Keyboard Shortcuts
 
@@ -253,13 +245,12 @@ Now that you're familiar with the basics:
 4. **Customize Settings**: Adjust the theme and export settings to match your workflow
 
 For more advanced topics, see:
-- [Asset Types and Formats](Asset-Types-and-Formats.md)
-- [Advanced Extraction](Advanced-Extraction.md)
-- [Troubleshooting](Troubleshooting.md)
+- [[Modding Workflow]] - Complete guide to replacing assets and creating mods
+- [[DDS Textures Guide]] - Working with DDS texture formats
+- [[Troubleshooting]] - Common issues and solutions
 
 ## Getting Help
 
 If you encounter issues:
-- Check the [Troubleshooting Guide](Troubleshooting.md)
-- Review the [FAQ](FAQ.md)
-- Report bugs on the [GitHub Issues](https://github.com/yourusername/blp-studio/issues) page
+- Check the [[Troubleshooting]] guide
+- Report bugs on the [GitHub Issues](https://github.com/ghost-ng/blp-studio/issues) page

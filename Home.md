@@ -24,11 +24,13 @@ With BLP Studio, you can:
 - **Asset Replacement**: Replace existing assets with your own files while preserving BLP structure
 - **Asset Extraction**: Export individual assets or entire archives
 
-### Export Modes
-BLP Studio supports three export workflows to fit different modding scenarios:
-1. **Export Individual Assets**: Extract single files by right-clicking in the tree view
-2. **Export Selected Multiple**: Batch export multiple selected assets
-3. **Export All**: Full archive extraction with preserved directory structure
+### Export & Save Modes
+BLP Studio supports multiple workflows for extracting and saving assets:
+- **Extract Individual Assets**: Right-click textures to export as PNG or JPG
+- **Extract All**: Batch extraction of all assets from the current BLP
+- **Install to Game**: Write modified CIVBIG files directly to the game's SHARED_DATA
+- **Export as Mod**: Generate a complete mod package with `.modinfo` and `.dep` files
+- **Export CIVBIG Files**: Save raw CIVBIG files to a directory for manual placement
 
 ### Additional Tools
 - **DDS Texture Viewer**: Preview DDS texture files with format information and mipmap navigation
@@ -43,12 +45,12 @@ BLP Studio supports three export workflows to fit different modding scenarios:
 3. Recommended: Create a dedicated folder for BLP Studio and your working files
 
 ### Basic Workflow
-1. **Open a BLP File**: Click `File > Open` or drag-and-drop a `.blp` file into the application
+1. **Open a BLP File**: Click `File > Open BLP` or drag-and-drop a `.blp` file into the application
 2. **Browse Assets**: Explore the archive structure in the left tree view
-3. **Preview Textures**: Select any DDS texture to preview in the right panel
-4. **Replace Assets**: Right-click an asset and select `Replace` to substitute with your own file
-5. **Save Changes**: Click `File > Save` or `File > Save As` to create a modified BLP archive
-6. **Export Assets**: Right-click to export individual files or use `File > Export All`
+3. **Preview Textures**: Select any DDS texture to preview in the center panel
+4. **Extract Assets**: Click **Extract All** in the toolbar or right-click textures to export as PNG/JPG
+5. **Replace Assets**: Enable experimental features in Settings, then click **Replace** on a selected asset
+6. **Save Changes**: Use the **Save** dropdown to Install to Game, Export as Mod, or Export CIVBIG Files
 
 ### Finding BLP Files
 Civilization VII BLP files are located in the game's installation directory under `Platforms\Windows\BLPs\`:

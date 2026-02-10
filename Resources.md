@@ -11,7 +11,6 @@ A curated collection of external references, tools, and documentation relevant t
 | [BLP - Civilization VI Wiki (Fandom)](https://civ6.fandom.com/wiki/BLP) | Community-documented BLP file format reference, largely applicable to Civ VII |
 | [CivFanatics - Civ VII Downloads](https://forums.civfanatics.com/resources/categories/civilization-vii-downloads.181/) | Central hub for Civilization VII mods and tools |
 | [CivFanatics - Creation & Customization](https://forums.civfanatics.com/forums/civ-7-creation-customization.661/) | Forum for Civ VII modding discussion, tutorials, and help |
-| [CivFanatics - "What are BLP files?"](https://forums.civfanatics.com/threads/what-are-blp-files.632145/) | Community thread explaining BLP files and their role in Civilization games |
 | [CivFanatics - Civ 7 Mod Dev](https://forums.civfanatics.com/threads/civilization-7-mod-dev.691874/) | Civilization VII mod development discussion thread |
 
 ---
@@ -26,7 +25,6 @@ Civilization VII uses Oodle Kraken compression for many of its assets. BLP Studi
 | [Oodle Data Compressors](https://www.radgametools.com/oodlecompressors.htm) | Technical details on Oodle compressor variants (Kraken, Leviathan, Mermaid, Selkie) |
 | [Oodle Kraken](https://www.radgametools.com/oodlekraken.htm) | Kraken-specific documentation - the compressor used by Civ VII |
 | [Oodle Texture Compression](https://www.radgametools.com/oodletexture.htm) | Oodle Texture for BCn encoding optimization |
-| [Oodle Development History](https://www.radgametools.com/oodlehist.htm) | Version history and changelog for Oodle releases |
 
 ---
 
@@ -38,7 +36,6 @@ Civilization VII uses Oodle Kraken compression for many of its assets. BLP Studi
 | [DDS Format Reference (Microsoft)](https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dx-graphics-dds) | DDS header structures and format specification |
 | [DXGI_FORMAT Enum (Microsoft)](https://learn.microsoft.com/en-us/windows/win32/api/dxgiformat/ne-dxgiformat-dxgi_format) | Complete list of DXGI format values used in DDS DX10 headers |
 | [DirectXTex (GitHub)](https://github.com/microsoft/DirectXTex) | Microsoft's open-source texture processing library (texconv, texdiag, DDSView) |
-| [DirectDraw Surface (Wikipedia)](https://en.wikipedia.org/wiki/DirectDraw_Surface) | General overview of the DDS format and its history |
 
 ---
 
@@ -64,18 +61,6 @@ Civilization VII uses Audiokinetic Wwise for its audio system. Sound assets in B
 | [wwiser (GitHub)](https://github.com/bnnm/wwiser) | Open-source Wwise `.bnk` explorer and audio event simulator |
 | [BNKEditor (GitHub)](https://github.com/marieismywaifu/BNKEditor) | Tool for editing sounds inside Wwise SoundBank files |
 | [Wwise SoundBank Format](https://bobdoleowndu.github.io/mgsv/documentation/soundswapping.html) | Community documentation on the BNK file structure (BKHD, DIDX, DATA sections) |
-
----
-
-## Coherent GameFace (UI Engine)
-
-Civilization VII uses Coherent GameFace (cohtml) as its UI engine, rendering the game's interface with HTML, CSS, and JavaScript.
-
-| Resource | Description |
-|----------|-------------|
-| [Coherent GameFace Overview](https://docs.coherent-labs.com/cpp-gameface/what_is_gfp/overview/) | Official GameFace documentation and architecture overview |
-| [Coherent GameFace Features](https://coherent-labs.com/all-features-gameface/) | Complete feature list for the GameFace UI middleware |
-| [GameUIComponents (GitHub)](https://github.com/CoherentLabs/GameUIComponents) | Open-source UI component library from Coherent Labs |
 
 ---
 
