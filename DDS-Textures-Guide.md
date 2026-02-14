@@ -60,8 +60,11 @@ The DX10 header is required for modern DXGI formats like BC7 and is recommended 
 | 78 | BC3_UNORM_SRGB | 8 | 4:1 | Full alpha textures in sRGB |
 | 80 | BC4_UNORM | 4 | 2:1 | Single-channel (roughness, height, masks) |
 | 83 | BC5_UNORM | 8 | 2:1 | Two-channel (normal maps - RG channels) |
+| 95 | BC6H_UF16 | 8 | 6:1 | HDR textures (unsigned float16) |
 | 98 | BC7_UNORM | 8 | 4:1 | High-quality RGBA (modern format) |
 | 99 | BC7_UNORM_SRGB | 8 | 4:1 | High-quality RGBA in sRGB |
+
+> **Preview Support:** BLP Studio can decode and preview BC1, BC4, BC5, BC7, and uncompressed formats (R8, RGBA8, BGRA8, R16G16_FLOAT, R16G16B16A16_FLOAT). BC3 and BC6H textures are handled for extraction but do not render a preview.
 
 ### Format Selection Guidelines
 
@@ -99,7 +102,7 @@ Mipmaps are stored sequentially after the DDS header:
 ...
 ```
 
-BLP Studio's DDS viewer lets you browse individual mip levels using the mip slider. When replacing textures, always include all mipmaps to match the original texture's mip count.
+BLP Studio's DDS viewer lets you browse individual mip levels using the mip dropdown. When replacing textures, always include all mipmaps to match the original texture's mip count.
 
 ## BCn Compression Details
 
@@ -147,12 +150,11 @@ Access the DDS Viewer via **DDS Viewer > Open DDS** (Ctrl+D) or drag-and-drop a 
 - Zoom in/out with mouse wheel or the +/- buttons (Fit and 1:1 presets available)
 
 **Channel Isolation**
+- **RGBA**: Show all channels (default view)
 - **R**: Show red channel only (grayscale)
 - **G**: Show green channel only
 - **B**: Show blue channel only
 - **A**: Show alpha channel only
-- **RGB**: Show color channels without alpha
-- **All**: Show all channels including alpha
 - Useful for inspecting normal maps, masks, and packed textures
 
 **Background Options**

@@ -24,8 +24,8 @@ If you have Civilization VII installed via Steam, BLP Studio will automatically 
 
 **Manual Setup**:
 If auto-detection fails or you're using a non-Steam installation:
-1. Locate `oo2core_9_win64.dll` in your Civilization VII installation directory
-2. Copy it to the `resources/` folder next to `BLPStudio.exe`
+1. Locate `oo2core_9_win64.dll` in your Civilization VII installation directory (check under `Binaries\Win64\`)
+2. Copy it to the same folder as `BLPStudio.exe`
 
 The typical game installation path is:
 ```
@@ -121,36 +121,47 @@ BLP Studio's interface is divided into several key areas:
 
 ### Toolbar (Top)
 - **Open BLP**: Open a BLP file for browsing
-- **Extract All**: Extract all assets from the current BLP file
+- **Extract All**: Extract all assets from the current BLP file to DDS/raw format
+- **Manifest**: Export the asset list as a JSON file
+- **.dep**: Export a dependency file for the current BLP
 - **Save** (dropdown): Appears when replacements are queued (requires experimental features). Options: Install to Game, Export as Mod, Export CIVBIG Files
 - **Restore Backups (N)**: Appears when `.blpstudio.bak` files exist from previous Install to Game operations
-- **Theme Toggle**: Switch between dark and light themes
-- **Settings**: Open the settings dialog
+- **Theme Toggle**: Switch between dark and light themes (sun/moon icon)
+- **Settings**: Open the settings dialog (gear icon)
 
 ### Left Panel: Asset Tree
-- Displays all assets in the currently opened BLP file
-- **Search Box**: Filter assets by name (type to search)
-- **Type Filter**: Dropdown to filter by asset type (textures, blobs, GPU assets, sounds)
+- Displays all assets in the currently opened BLP file, grouped by type (Textures, Blobs, GPU Buffers, Sounds)
+- **Search Box**: Filter assets by name in real time (type to search)
+- **Collapsible Groups**: Expand or collapse each asset type group
+- **View Mode Toggle**: Switch between list view and grid view (with thumbnails)
+- **Multi-Select**: Use `Ctrl+Click` or `Shift+Click` to select multiple assets for batch export
 - **Resizable**: Drag the panel border to resize
 
 ### Center Panel: Preview Area
-- **Texture Preview**: Visual preview of selected texture assets
-- **Zoom Controls**: Zoom in/out or fit to window
-- **Channel Selector**: View individual color channels (R, G, B, A) or RGB combined
-- **Background Options**: Toggle between checkerboard, black, or white backgrounds
+- **Texture Preview**: Visual preview of selected texture assets with checkerboard transparency
+- **Zoom Controls**: Scroll wheel to zoom, double-click to zoom 2x, Fit and 1:1 preset buttons
+- **Pixel Grid Overlay**: Selectable grid size for pixel-level inspection
+- **Color Inspector**: Click any pixel to see its RGBA values (hex and decimal)
+- **Magnifier Loupe**: Hold `Ctrl` and hover to magnify a region
+- **Non-Texture Previews**: Heightmap visualization, animation timeline, audio player, hex dump
+- **Replace / Revert / Extract buttons**: Appear for the selected asset (Replace/Revert require experimental features)
 
 ### Right Panel: Properties
-- **Metadata Display**: Shows asset information
-  - Format (e.g., BC7, BC5, RGBA8)
-  - Dimensions (width x height)
+- **Asset Info**: Name, type, and game URI (e.g., `blp:asset_name`)
+- **Texture Details** (when a texture is selected):
+  - Width and height
   - Mipmap count
-  - Source file path
-  - Compression settings
+  - DXGI format name and numeric ID
+- **Metadata**: All additional fields from the BLP manifest
+- **Source Info**: BLP filename and SHARED_DATA path
 
 ### Status Bar (Bottom)
-- **SHARED_DATA Paths**: Shows resolved shared data locations
-- **Progress Indicator**: Displays loading and extraction progress
-- **Asset Count**: Total number of assets in the current file
+- **Status Message**: Current operation or loading status
+- **Progress Bar**: Animated progress during loading and extraction
+- **BLP Filename**: Name of the currently open file
+- **Asset Count**: Total number of assets in the file
+- **Oodle Status**: Shows "Oodle: OK" (green) or "Oodle: N/A" (yellow)
+- **SHARED_DATA Status**: Shows file count and path (clickable to open in explorer)
 
 ## Browsing Assets
 
@@ -159,13 +170,14 @@ BLP Studio's interface is divided into several key areas:
 2. The center panel will display a preview (for supported asset types)
 3. The right panel will show metadata and properties
 
-### Filtering Assets
-Use the **Type Filter** dropdown above the asset tree to show only specific types:
-- **All Assets**: Show everything
-- **Textures**: Show only texture assets
-- **Blobs**: Show binary data blobs
-- **GPU Assets**: Show GPU-specific data
-- **Sounds**: Show audio files
+### Filtering by Type
+Assets are automatically organized into collapsible groups:
+- **Textures**: GPU texture assets (BCn compressed)
+- **Blobs**: Binary data (animations, skeletons, heightmaps, audio clips)
+- **GPU Buffers**: Vertex and index buffer data
+- **Sounds**: Wwise sound bank files
+
+Click a group header to expand or collapse it. Each group shows its asset count.
 
 ### Searching for Assets
 Use the **Search Box** above the asset tree:
@@ -191,7 +203,7 @@ Right-click on texture assets in the tree to access additional options:
 ### Extract All Assets
 1. Click the **Extract All** button in the toolbar
 2. Choose a destination folder
-3. All assets will be extracted, maintaining the internal folder structure
+3. Assets are extracted into subdirectories by type: `textures/` (as DDS), `blobs/`, `gpu/`, and `sounds/`
 
 ### Export Settings
 The export format and quality can be configured in the Settings dialog:
@@ -239,8 +251,8 @@ Learn these shortcuts to work more efficiently:
 
 Now that you're familiar with the basics:
 
-1. **Explore Sample Files**: Open `UI.blp` or `Material_0.blp` from the game directory
-2. **Browse Textures**: Use the type filter to view only textures, then preview different assets
+1. **Explore Sample Files**: Open `UI.blp` or `Material.blp` from the game directory
+2. **Browse Textures**: Expand the Textures group in the asset tree, then click any texture to preview it
 3. **Extract Assets**: Try extracting a few textures to see the export process
 4. **Customize Settings**: Adjust the theme and export settings to match your workflow
 

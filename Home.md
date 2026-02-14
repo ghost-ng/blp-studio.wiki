@@ -75,13 +75,16 @@ See [[Getting Started]] for the full directory breakdown including DLC paths.
 
 ## Documentation
 
-### Getting Started
-- [[Getting Started]] - Detailed installation instructions and first steps
-- [[Modding Workflow]] - Complete guide to creating mods with BLP Studio
+### Understanding BLP
+- [[BLP 101]] - **Start here.** What BLP files are, how they map to SHARED_DATA, and how the game loads assets
+
+### Using BLP Studio
+- [[Getting Started]] - Installation, interface guide, settings, and keyboard shortcuts
+- [[Modding Workflow]] - Complete guide to replacing assets and creating mods
+- [[DDS Textures Guide]] - Working with DDS texture formats and the built-in DDS Viewer
 
 ### Technical Reference
-- [[BLP Format Specification]] - In-depth documentation of the BLP file format
-- [[DDS Textures Guide]] - Working with DDS texture formats in Civilization VII
+- [[BLP Format Specification]] - In-depth documentation of the BLP binary format
 - [[Technical Specs]] - Binary structures, type system, CIVBIG format, and loading architecture
 
 ### Support
